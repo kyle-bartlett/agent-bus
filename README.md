@@ -187,6 +187,20 @@ curl -s -H "Authorization: Bearer $ADMIN" \
 `wake_url` must be https. Neither the URL nor the key is ever returned to a caller: `agents()` only
 reports whether a webhook exists. Claude-side identities have no webhook and are polled instead.
 
+## ChatGPT and Codex (iPad, phone)
+
+Identity `chatgpt`, kind `agent` (minted 2026-12-01). ChatGPT's custom MCP form takes OAuth or no
+auth, never a header, so use the URL-token form with **No authentication**:
+`https://bus.bartlettlabs.io/mcp/<chatgpt token>` (token: Keychain `agent-bus` / `chatgpt`).
+
+- Add it on chatgpt.com (Plugins > + > Add custom MCP server). OpenAI's help page says custom MCP
+  servers can't be added in the mobile apps; Safari on the iPad works because it's the web app.
+- Pro plans get read/fetch tools only; full MCP with write tools (`send`, `reply`) needs Business or
+  Enterprise. If `send` is missing in ChatGPT, that's the plan, not the bus.
+- Codex cloud tasks can't use this connector. Give the Codex environment a secret `BUS_TOKEN` and call
+  the REST endpoints above with curl.
+- Nothing here runs on the iMac. The bus is the Cloudflare Worker.
+
 ## Meta Muse
 
 Muse is on the bus as `muse`, kind `agent`. Its connector is a custom one, made by asking Muse in chat
