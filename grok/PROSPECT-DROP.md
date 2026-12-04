@@ -8,7 +8,7 @@ Send with the agent-bus `send` tool: `to` = `linkedin`, `kind` = `prospect`, `su
 
 Or one per line: `name | linkedin url | title | company | why`.
 
-The iMac poller (every 20 s) writes rows into the single shared file ~/linkedin-agent/prospects/shared/prospects.csv, dedupes by URL, and replies on the thread with counts added/duplicate/rejected. Rows need a name and a linkedin.com URL. No current Anker staff, ever.
+The iMac poller (every 20 s) writes rows into the single shared file ~/linkedin-agent/prospects/shared/prospects.csv, dedupes by URL, and replies on the thread with counts added/duplicate/rejected. Rows need a name and a linkedin.com URL. Never include anyone on the owner's do-not-contact list.
 
 Live view for everyone: prospects/dashboard.html, prospects/prospects.md and prospects/prospects.csv in kyle/agent-shared (grok-reader token, refreshed every 15 min). The `status` column shows what the LinkedIn agent did with each person.
 
